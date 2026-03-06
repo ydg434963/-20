@@ -1,0 +1,116 @@
+#include <iostream>
+#include <string>
+#include <cstdlib> // для system()
+#include <clocale> // для setlocale()
+#include <windows.h> // для SetConsoleCP и SetConsoleOutputCP
+
+using namespace std;
+
+// Функция для очистки консоли (работает в Windows и Linux)
+void clearConsole() {
+#ifdef _WIN32
+    system("cls");
+#else
+    system("clear");
+#endif
+}
+
+// Функция для настройки русской кодировки в Windows
+void setupRussianLocale() {
+#ifdef _WIN32
+    // Устанавливаем кодировку 1251 для ввода и вывода
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+#endif
+    // Устанавливаем локаль на русскую
+    setlocale(LC_ALL, "Russian");
+}
+
+void drawSnake(int size, char texture) {
+    for (int i = 0; i < size; i++) {
+        for (int j = 0; j < size; j++) {
+            if (i % 2 == 0) {
+                // Четные строки (0, 2, 4...)
+                if (j % 2 == 0) {
+                    cout << texture << "     ";
+                }
+                else {
+                    cout << "      ";
+                }
+            }
+            else {
+                // Нечетные строки (1, 3, 5...)
+                if (j % 2 == 1) {
+                    if (j == size - 1) {
+                        cout << "   " << texture << "  ";
+                    }
+                    else {
+                        cout << "   " << texture << "   ";
+                    }
+                }
+                else if (j == 0) {
+                    cout << "   " << texture << "   ";
+                }
+            }
+        }
+        cout << endl;
+    }
+}
+
+int main() {
+    // Настраиваем русскую кодировку
+    setupRussianLocale();
+
+    int choice;
+    int size;
+    char texture;
+
+    // Главное меню
+    cout << "[ 20 ] Самостоятельная работа | E+" << endl;
+    cout << "Тема: [ FOR ]" << endl;
+    cout << "Продолжение программы \"Геометрические фигуры\"." << endl;
+    cout << "[ + ] Программа - \"Геометрические фигуры\"" << endl;
+    cout << endl;
+    cout << "[ 1 ] Линия" << endl;
+    cout << "...." << endl;
+    cout << "[ 8 ] Ромб" << endl;
+    cout << "[ 9 ] Змейка" << endl;
+    cout << endl;
+    cout << "[ + ] Выберите фигуру: ";
+    cin >> choice;
+
+    // Очищаем буфер ввода
+    cin.ignore();
+
+    // Проверяем, выбрана ли фигура 9 (Змейка)
+    if (choice != 9) {
+        cout << "Выбрана другая фигура. Программа завершена." << endl;
+        return 0;
+    }
+
+    // Очищаем консоль
+    clearConsole();
+
+    // Отображаем шапку с названием фигуры
+    cout << "[ + ] Фигура: \"Змейка\"" << endl;
+    cout << endl;
+
+    // Запрашиваем размер
+    cout << "[ + ] Размер: ";
+    cin >> size;
+    cout << endl;
+
+    // Запрашиваем текстуру
+    cout << "[ + ] Текстура: ";
+    cin >> texture;
+    cout << endl;
+
+    // Выводим результат
+    cout << "[ + ] Результат:" << endl;
+    cout << endl;
+
+    // Рисуем змейку
+    drawSnake(size, texture);
+
+    return 0;
+}
